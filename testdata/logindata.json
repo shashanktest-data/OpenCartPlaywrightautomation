@@ -1,0 +1,15 @@
+[
+
+
+    {"testname":"valid login",
+"email":"testjoy2@pw.com",
+"password":"abc123",
+"expected":"success"
+    },
+
+      {"testname":"invalid login",
+"email":"testjoy21@pw.com",
+"password":"abc12322",
+"expected":"failed"
+    }
+]

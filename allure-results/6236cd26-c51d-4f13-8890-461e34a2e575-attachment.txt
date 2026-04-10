@@ -1,0 +1,4 @@
+registration ins completed
+logout after registration is done 
+login with the registered email 
+after login add product to cart

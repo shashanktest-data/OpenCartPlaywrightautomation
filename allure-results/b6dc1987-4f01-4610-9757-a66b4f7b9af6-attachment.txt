@@ -1,0 +1,8 @@
+exception occured while clicking my account link :-Error: locator.click: Target page, context or browser has been closed
+Call log:
+  - waiting for locator('//span[text()=\'My Account\']')
+
+exception occured while clicking login link: Error: locator.click: Target page, context or browser has been closed
+Call log:
+  - waiting for locator('text=\'Login\'')
+

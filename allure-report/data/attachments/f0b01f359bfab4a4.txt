@@ -1,0 +1,7 @@
+my account heading not displayed Error: locator.isVisible: Error: strict mode violation: locator('.col-sm-9 h2') resolved to 2 elements:
+    1) <h2>New Customer</h2> aka getByRole('heading', { name: 'New Customer' })
+    2) <h2>Returning Customer</h2> aka getByRole('heading', { name: 'Returning Customer' })
+
+Call log:
+    - checking visibility of locator('.col-sm-9 h2')
+

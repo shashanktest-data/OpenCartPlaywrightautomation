@@ -1,0 +1,68 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: searchresults.spec.ts >> product search test
+- Location: tests\searchresults.spec.ts:30:5
+
+# Error details
+
+```
+Error: expect(received).toBeTruthy()
+
+Received: false
+```
+
+# Test source
+
+```ts
+  1  | import {test,expect} from "@Playwright/test";
+  2  | import { HomePage } from "../pages/HomePage";
+  3  | import { LoginPage } from "../pages/LoginPage";
+  4  | import { TestConfig } from "../test.config";
+  5  | import { MyAccountPage } from "../pages/MyAccountPage";
+  6  | import { LogoutPage } from "../pages/LogoutPage";
+  7  | import { SearchResultsPage } from "../pages/SearchResultsPage";
+  8  | import {ProductPage} from "../pages/ProductPage"
+  9  | let config:TestConfig;
+  10 | let homePage:HomePage;
+  11 | 
+  12 | let searchResultsPage:SearchResultsPage
+  13 | let productPage:ProductPage;
+  14 | test.beforeEach("before each",async({page})=>{
+  15 | 
+  16 |   config=new TestConfig()
+  17 |     await page.goto(config.appURL)
+  18 |     homePage=new HomePage(page);
+  19 |     //loginPage=new LoginPage(page);
+  20 |    // myAccountPage=new MyAccountPage(page);
+  21 |     searchResultsPage=new SearchResultsPage(page);
+  22 |     productPage=new ProductPage(page)
+  23 | })
+  24 | 
+  25 | test.afterEach("after each",async({page})=>{
+  26 | 
+  27 |     await page.close();
+  28 | })
+  29 | 
+  30 | test("product search test",async({})=>{
+  31 | 
+  32 | 
+  33 | await homePage.enterProductNameToSearchBox(config.productName);
+  34 | const searchResultsPage =await homePage.clickSearch();
+  35 | const searchResultsPageVerification=await searchResultsPage.isSearchResultsPageExists()
+  36 | expect(searchResultsPageVerification).toBeTruthy();
+  37 | 
+  38 | const isProductFound=await searchResultsPage.isProductExist(config.productName);
+> 39 | expect(isProductFound).toBeTruthy();
+     |                        ^ Error: expect(received).toBeTruthy()
+  40 | 
+  41 | 
+  42 |     
+  43 | 
+  44 | })
+```

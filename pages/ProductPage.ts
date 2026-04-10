@@ -1,0 +1,104 @@
+import { Page, Locator, expect } from '@playwright/test';
+import { ShoppingCartPage } from './ShoppingCartPage'; // Import ShoppingCartPage if needed
+
+export class ProductPage {
+    private readonly page: Page;
+    
+    // Locators using CSS selectors
+    private readonly txtQuantity: Locator;
+  readonly btnAddToCart: Locator;
+     readonly cnfMsg: Locator;
+    private readonly btnItems: Locator;
+    private readonly lnkViewCart: Locator;
+
+    constructor(page: Page) {
+        this.page = page;
+        
+        // Initialize locators with CSS selectors
+        this.txtQuantity = page.locator('input[name="quantity"]');
+        this.btnAddToCart = page.locator("//button[text()='Add to Cart']");
+        this.cnfMsg = page.locator('.alert.alert-success.alert-dismissible');
+        this.btnItems = page.locator('#cart');
+        this.lnkViewCart = page.locator('strong:has-text("View Cart")');
+    }
+
+    /**
+     * Sets the product quantity
+     * @param qty - Quantity to set
+     */
+    async setQuantity(qty: string)  {
+
+        try{
+       //return await this.txtQuantity.isVisible();
+        await this.txtQuantity.fill('');
+        await this.txtQuantity.fill(qty);
+        return true;
+        }catch(error)
+        {
+            console.log(`exception occured during set quantity ${error}`)
+            return false;
+        }
+    }
+
+    /**
+     * Adds product to cart
+     */
+    async addToCart() {
+        await this.btnAddToCart.click();
+    }
+
+    /**
+     * Checks if confirmation message is visible
+     * @returns Promise<boolean> - Returns true if message is visible
+     */
+    async isConfirmationMessageVisible() {
+        try {
+            if(this.cnfMsg!=null){
+                 return await this.cnfMsg.isVisible();
+            }
+            else{
+                return false;
+            }//await expect(this.cnfMsg).toBeVisible();
+           
+        } catch (error) {
+            console.log(`Confirmation message not found: ${error}`);
+            return false;
+        }
+    }
+
+ 
+    /**
+     * Clicks on Items button to navigate to cart
+     */
+    async clickItemsToNavigateToCart(): Promise<void> {
+        await this.btnItems.click();
+    }
+
+    /**
+     * Clicks on View Cart link
+     * @returns Promise<ShoppingCartPage> - Returns ShoppingCartPage instance
+     */
+    async clickViewCart(): Promise<ShoppingCartPage> {
+        await this.lnkViewCart.click();
+        return new ShoppingCartPage(this.page);
+    }
+
+    /**
+     * Complete workflow to add product to cart
+     * @param quantity - Quantity of product to add
+     */
+    async addProductToCart(quantity: string): Promise<void> {
+        await this.setQuantity(quantity);
+        await this.addToCart();
+        await this.isConfirmationMessageVisible();
+    }
+
+    async isConfirmationMessageVisibleafterdelay(): Promise<boolean> {
+    try {
+        await this.cnfMsg.waitFor({ state: 'visible', timeout: 5000 });
+        return true;
+    } catch {
+        return false;
+    }
+}
+}

@@ -1,0 +1,5 @@
+Product not found: Macbook
+exception occured during set quantity Error: locator.fill: Target page, context or browser has been closed
+Call log:
+  - waiting for locator('input[name="quantity"]')
+
